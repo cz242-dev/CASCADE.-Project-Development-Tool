@@ -1,0 +1,922 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cascade Project Management Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cascade: {
+                            1: '#EF4444', // red-500
+                            2: '#F97316', // orange-500
+                            3: '#EAB308', // yellow-500
+                            4: '#84CC16', // lime-500
+                            5: '#22C55E', // green-500
+                            6: '#14B8A6', // teal-500
+                            7: '#06B6D4', // cyan-500
+                            8: '#3B82F6', // blue-500
+                            9: '#6366F1', // indigo-500
+                            10: '#8B5CF6', // violet-500
+                            11: '#A855F7', // purple-500
+                            12: '#EC4899', // pink-500
+                            13: '#F43F5E', // rose-500
+                            14: '#10B981', // emerald-500
+                            15: '#6B7280'  // gray-500
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .cascade-gradient { background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%); }
+        .level-gradient-1 { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+        .level-gradient-2 { background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); }
+        .level-gradient-3 { background: linear-gradient(135deg, #EAB308 0%, #CA8A04 100%); }
+        .level-gradient-4 { background: linear-gradient(135deg, #84CC16 0%, #65A30D 100%); }
+        .level-gradient-5 { background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); }
+        .level-gradient-6 { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        .level-gradient-7 { background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%); }
+        .level-gradient-8 { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
+        .level-gradient-9 { background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); }
+        .level-gradient-10 { background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%); }
+        .level-gradient-11 { background: linear-gradient(135deg, #A855F7 0%, #9333EA 100%); }
+        .level-gradient-12 { background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%); }
+        .level-gradient-13 { background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%); }
+        .level-gradient-14 { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
+        .level-gradient-15 { background: linear-gradient(135deg, #6B7280 0%, #4B5563 100%); }
+        .drag-hover { background-color: rgba(59, 130, 246, 0.1); border: 2px dashed #3B82F6; }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .fade-in { animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-success { animation: pulseSuccess 0.6s ease-in-out; }
+        @keyframes pulseSuccess {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-inter text-gray-800">
+
+<!-- @COMPONENT: MainLayout -->
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <!-- @COMPONENT: Sidebar -->
+    <aside class="w-80 bg-white border-r border-gray-200 flex flex-col">
+        <!-- Header -->
+        <div class="cascade-gradient text-white p-6">
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-stream text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold">Cascade PM</h1>
+                    <p class="text-sm opacity-90">Project Management Suite</p>
+                </div>
+            </div>
+            
+            <!-- Project Selector -->
+            <div class="relative">
+                <select class="w-full bg-white bg-opacity-20 text-white placeholder-white placeholder-opacity-70 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50" data-mock="true">
+                    <option value="">E-Commerce Platform Redesign</option>
+                    <option value="">Mobile App Development</option>
+                    <option value="">+ New Project</option>
+                </select>
+                <i class="fas fa-chevron-down absolute right-3 top-3 text-white opacity-70"></i>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="p-4 border-b border-gray-200">
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div>
+                    <div class="text-2xl font-bold text-blue-600" data-bind="project.totalItems">127</div>
+                    <div class="text-xs text-gray-500">Total Items</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-green-600" data-bind="project.completedPercentage">68%</div>
+                    <div class="text-xs text-gray-500">Complete</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-red-500" data-bind="project.blockedItems">3</div>
+                    <div class="text-xs text-gray-500">Blocked</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cascade Levels Navigation -->
+        <div class="flex-1 overflow-y-auto">
+            <div class="p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-semibold text-gray-700">CASCADE LEVELS</h3>
+                    <button class="text-gray-400 hover:text-gray-600" data-event="click:toggleAllLevels">
+                        <i class="fas fa-expand-alt"></i>
+                    </button>
+                </div>
+                
+                <!-- @MAP: cascadeLevels.map(level => ( -->
+                <div class="space-y-1">
+                    <!-- Level 1: User → Problem -->
+                    <div class="group">
+                        <div class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" data-event="click:selectLevel" data-level="1">
+                            <div class="w-8 h-8 level-gradient-1 rounded-lg flex items-center justify-center text-white text-sm font-medium">1</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-medium text-gray-900 truncate">User → Problem</div>
+                                <div class="text-xs text-gray-500">Define core problems</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full" data-bind="level1.itemCount">4</span>
+                                <i class="fas fa-chevron-right text-gray-400 group-hover:text-gray-600 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 2: Project → Goal -->
+                    <div class="group">
+                        <div class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" data-event="click:selectLevel" data-level="2">
+                            <div class="w-8 h-8 level-gradient-2 rounded-lg flex items-center justify-center text-white text-sm font-medium">2</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-medium text-gray-900 truncate">Project → Goal</div>
+                                <div class="text-xs text-gray-500">Set clear objectives</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-full" data-bind="level2.itemCount">3</span>
+                                <i class="fas fa-chevron-right text-gray-400 group-hover:text-gray-600 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 3: ProjectData → Plan -->
+                    <div class="group">
+                        <div class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" data-event="click:selectLevel" data-level="3">
+                            <div class="w-8 h-8 level-gradient-3 rounded-lg flex items-center justify-center text-white text-sm font-medium">3</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-medium text-gray-900 truncate">ProjectData → Plan</div>
+                                <div class="text-xs text-gray-500">Detailed planning</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full" data-bind="level3.itemCount">8</span>
+                                <i class="fas fa-chevron-right text-gray-400 group-hover:text-gray-600 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 4: Structure → Program -->
+                    <div class="group">
+                        <div class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" data-event="click:selectLevel" data-level="4">
+                            <div class="w-8 h-8 level-gradient-4 rounded-lg flex items-center justify-center text-white text-sm font-medium">4</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-medium text-gray-900 truncate">Structure → Program</div>
+                                <div class="text-xs text-gray-500">System architecture</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-lime-100 text-lime-700 px-2 py-1 rounded-full" data-bind="level4.itemCount">6</span>
+                                <i class="fas fa-chevron-right text-gray-400 group-hover:text-gray-600 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 5: Module → Package -->
+                    <div class="group">
+                        <div class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" data-event="click:selectLevel" data-level="5">
+                            <div class="w-8 h-8 level-gradient-5 rounded-lg flex items-center justify-center text-white text-sm font-medium">5</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-medium text-gray-900 truncate">Module → Package</div>
+                                <div class="text-xs text-gray-500">Modular breakdown</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full" data-bind="level5.itemCount">12</span>
+                                <i class="fas fa-chevron-right text-gray-400 group-hover:text-gray-600 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Continue pattern for remaining 10 levels... -->
+                    <!-- Level 6-15 (abbreviated for space) -->
+                    <div class="group">
+                        <div class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" data-event="click:selectLevel" data-level="6">
+                            <div class="w-8 h-8 level-gradient-6 rounded-lg flex items-center justify-center text-white text-sm font-medium">6</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-medium text-gray-900 truncate">Unit → Container</div>
+                                <div class="text-xs text-gray-500">Containerization</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-full">9</span>
+                                <i class="fas fa-chevron-right text-gray-400 group-hover:text-gray-600 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Abbreviated remaining levels for brevity -->
+                    <div class="space-y-1 pl-4 border-l-2 border-gray-100">
+                        <div class="text-xs text-gray-400 py-2">... Levels 7-14 ...</div>
+                    </div>
+
+                    <!-- Level 15: Bug → Fix -->
+                    <div class="group">
+                        <div class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" data-event="click:selectLevel" data-level="15">
+                            <div class="w-8 h-8 level-gradient-15 rounded-lg flex items-center justify-center text-white text-sm font-medium">15</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-medium text-gray-900 truncate">Bug → Fix</div>
+                                <div class="text-xs text-gray-500">Final debugging</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full" data-bind="level15.itemCount">7</span>
+                                <i class="fas fa-chevron-right text-gray-400 group-hover:text-gray-600 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-gray-200">
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg flex items-center justify-center space-x-2 transition-colors" data-event="click:createNewProject">
+                <i class="fas fa-plus"></i>
+                <span>New Project</span>
+            </button>
+        </div>
+    </aside>
+    <!-- @END_COMPONENT: Sidebar -->
+
+    <!-- Main Content Area -->
+    <!-- @COMPONENT: MainContent -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Navigation Bar -->
+        <!-- @COMPONENT: TopNavigation -->
+        <header class="bg-white border-b border-gray-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <h2 class="text-2xl font-bold text-gray-900" data-bind="currentLevel.name">Level 1: User → Problem</h2>
+                    <span class="px-3 py-1 level-gradient-1 text-white rounded-full text-sm font-medium" data-bind="currentLevel.status">4 Items</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Search Bar -->
+                    <div class="relative">
+                        <input type="text" placeholder="Search items..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" data-bind="searchQuery">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    
+                    <!-- View Toggle -->
+                    <div class="flex items-center bg-gray-100 rounded-lg p-1">
+                        <button class="p-2 text-gray-600 hover:bg-white hover:shadow-sm rounded-md transition-all" data-event="click:setViewMode" data-mode="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button class="p-2 bg-white shadow-sm text-blue-600 rounded-md transition-all" data-event="click:setViewMode" data-mode="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Filter Menu -->
+                    <div class="relative">
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors" data-event="click:toggleFilterMenu">
+                            <i class="fas fa-filter"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Add Item Button -->
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors" data-event="click:openItemCreationModal">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Item</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Breadcrumb Navigation -->
+            <nav class="mt-4 flex items-center space-x-2 text-sm text-gray-500">
+                <i class="fas fa-home"></i>
+                <span class="mx-2">/</span>
+                <span class="text-blue-600 hover:underline cursor-pointer" data-bind="project.name">E-Commerce Platform Redesign</span>
+                <span class="mx-2">/</span>
+                <span class="text-gray-900" data-bind="currentLevel.name">User → Problem</span>
+            </nav>
+        </header>
+        <!-- @END_COMPONENT: TopNavigation -->
+
+        <!-- Content Area -->
+        <!-- @COMPONENT: ContentArea -->
+        <div class="flex-1 overflow-auto p-6">
+            <!-- Level Progress Bar -->
+            <div class="mb-6 bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-semibold text-gray-900">Level Progress</h3>
+                    <span class="text-sm text-gray-500" data-bind="level.completionStats">3 of 4 complete (75%)</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="level-gradient-1 h-3 rounded-full transition-all duration-500" style="width: 75%" data-bind="level.progressPercentage"></div>
+                </div>
+                <div class="mt-2 flex justify-between text-xs text-gray-500">
+                    <span>In Progress: 1</span>
+                    <span>Completed: 3</span>
+                    <span>Blocked: 0</span>
+                </div>
+            </div>
+
+            <!-- Items Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- @MAP: levelItems.map(item => ( -->
+                
+                <!-- Item Card 1 -->
+                <!-- @COMPONENT: ItemCard -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer group" data-event="click:openItemDetail" data-item-id="UP-001">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 level-gradient-1 rounded-lg flex items-center justify-center text-white font-medium">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900" data-bind="item.title">Customer Checkout Friction</h4>
+                                    <p class="text-sm text-gray-500" data-bind="item.id">UP-001</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium" data-bind="item.status">Completed</span>
+                                <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button class="p-1 text-gray-400 hover:text-gray-600" data-event="click:editItem" data-item-id="UP-001">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-700 text-sm mb-4" data-bind="item.description">Users abandon their shopping carts during the final checkout step due to complex form requirements and unexpected shipping costs.</p>
+                        
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <div class="flex items-center space-x-4">
+                                <span data-bind="item.owner">Sarah Chen</span>
+                                <span data-bind="item.priority">High Priority</span>
+                            </div>
+                            <span data-bind="item.updatedDate">Updated 2 days ago</span>
+                        </div>
+                        
+                        <!-- Child Items Indicator -->
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">Child Items</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">2 Goals</span>
+                                    <i class="fas fa-arrow-down text-orange-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: ItemCard -->
+
+                <!-- Item Card 2 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer group" data-event="click:openItemDetail" data-item-id="UP-002">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 level-gradient-1 rounded-lg flex items-center justify-center text-white font-medium">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900" data-bind="item.title">Mobile Navigation Issues</h4>
+                                    <p class="text-sm text-gray-500" data-bind="item.id">UP-002</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium" data-bind="item.status">In Progress</span>
+                                <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button class="p-1 text-gray-400 hover:text-gray-600" data-event="click:editItem" data-item-id="UP-002">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-700 text-sm mb-4" data-bind="item.description">Mobile users struggle to find products and navigate categories due to poor responsive design and hidden menu structures.</p>
+                        
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <div class="flex items-center space-x-4">
+                                <span data-bind="item.owner">Marcus Rodriguez</span>
+                                <span data-bind="item.priority">Critical</span>
+                            </div>
+                            <span data-bind="item.updatedDate">Updated yesterday</span>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">Child Items</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">1 Goal</span>
+                                    <i class="fas fa-arrow-down text-orange-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Card 3 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer group" data-event="click:openItemDetail" data-item-id="UP-003">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 level-gradient-1 rounded-lg flex items-center justify-center text-white font-medium">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900" data-bind="item.title">Search Functionality Problems</h4>
+                                    <p class="text-sm text-gray-500" data-bind="item.id">UP-003</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-medium" data-bind="item.status">Active</span>
+                                <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button class="p-1 text-gray-400 hover:text-gray-600" data-event="click:editItem" data-item-id="UP-003">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-700 text-sm mb-4" data-bind="item.description">Product search returns irrelevant results and lacks filtering options, making it difficult for users to find specific items.</p>
+                        
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <div class="flex items-center space-x-4">
+                                <span data-bind="item.owner">Aisha Patel</span>
+                                <span data-bind="item.priority">Medium</span>
+                            </div>
+                            <span data-bind="item.updatedDate">Updated 3 days ago</span>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">Child Items</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">0 Goals</span>
+                                    <button class="text-blue-600 hover:text-blue-700" data-event="click:createChildItem" data-parent-id="UP-003">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Item Card -->
+                <div class="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-colors cursor-pointer group" data-event="click:openItemCreationModal">
+                    <div class="p-6 flex flex-col items-center justify-center h-full min-h-[200px]">
+                        <div class="w-12 h-12 bg-gray-200 group-hover:bg-blue-100 rounded-lg flex items-center justify-center mb-4 transition-colors">
+                            <i class="fas fa-plus text-gray-400 group-hover:text-blue-600 text-xl transition-colors"></i>
+                        </div>
+                        <h4 class="font-medium text-gray-600 group-hover:text-blue-600 transition-colors">Add New Problem</h4>
+                        <p class="text-sm text-gray-500 text-center mt-2">Identify a new user problem to solve</p>
+                    </div>
+                </div>
+                
+                <!-- @END_MAP )) -->
+            </div>
+
+            <!-- Hierarchy Visualization -->
+            <div class="mt-12 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Cascade Flow Visualization</h3>
+                
+                <div class="flex items-center justify-between overflow-x-auto pb-4">
+                    <div class="flex items-center space-x-4 min-w-max">
+                        <!-- Current Level -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 level-gradient-1 rounded-xl flex items-center justify-center text-white text-lg font-bold mb-2">1</div>
+                            <div class="text-sm font-medium text-gray-900">User → Problem</div>
+                            <div class="text-xs text-gray-500">4 items</div>
+                        </div>
+                        
+                        <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                        
+                        <!-- Next Level -->
+                        <div class="text-center opacity-75">
+                            <div class="w-16 h-16 level-gradient-2 rounded-xl flex items-center justify-center text-white text-lg font-bold mb-2">2</div>
+                            <div class="text-sm font-medium text-gray-900">Project → Goal</div>
+                            <div class="text-xs text-gray-500">3 items</div>
+                        </div>
+                        
+                        <i class="fas fa-arrow-right text-gray-300 text-xl"></i>
+                        
+                        <!-- Subsequent Levels -->
+                        <div class="text-center opacity-50">
+                            <div class="w-16 h-16 level-gradient-3 rounded-xl flex items-center justify-center text-white text-lg font-bold mb-2">3</div>
+                            <div class="text-sm font-medium text-gray-900">ProjectData → Plan</div>
+                            <div class="text-xs text-gray-500">8 items</div>
+                        </div>
+                        
+                        <i class="fas fa-arrow-right text-gray-300 text-xl"></i>
+                        
+                        <div class="text-center opacity-25">
+                            <div class="w-12 h-12 bg-gray-300 rounded-lg flex items-center justify-center text-gray-600 text-sm font-bold mb-2">...</div>
+                            <div class="text-xs text-gray-500">Levels 4-15</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ContentArea -->
+    </main>
+    <!-- @END_COMPONENT: MainContent -->
+</div>
+<!-- @END_COMPONENT: MainLayout -->
+
+<!-- Item Creation Modal -->
+<!-- @COMPONENT: ItemCreationModal -->
+<div id="itemCreationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold text-gray-900">Create New User Problem</h3>
+                <button class="text-gray-400 hover:text-gray-600" data-event="click:closeItemCreationModal">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <form class="p-6 space-y-6" data-event="submit:createNewItem">
+            <!-- Problem Template Fields -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Problem Title *</label>
+                <input type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Brief, descriptive title of the problem" required data-field="title">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">User Profile (Who, When, Where)</label>
+                <textarea class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Describe the user - role, context, experience level..." data-field="userProfile"></textarea>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">The Problem *</label>
+                <textarea class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="4" placeholder="What exactly isn't working? Impact? Frequency?" required data-field="problemDescription"></textarea>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Success Looks Like</label>
+                <textarea class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="What would the user say if this problem was completely solved?" data-field="successCriteria"></textarea>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Current Workaround</label>
+                <textarea class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="2" placeholder="How do they handle it now?" data-field="currentWorkaround"></textarea>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Priority</label>
+                    <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" data-field="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Owner</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Who is responsible?" data-field="owner">
+                </div>
+            </div>
+            
+            <div class="flex justify-end space-x-4 pt-4 border-t border-gray-200">
+                <button type="button" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:closeItemCreationModal">Cancel</button>
+                <button type="submit" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">Create Problem</button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- @END_COMPONENT: ItemCreationModal -->
+
+<!-- Item Detail Modal -->
+<!-- @COMPONENT: ItemDetailModal -->
+<div id="itemDetailModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 level-gradient-1 rounded-lg flex items-center justify-center text-white font-medium">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900" data-bind="selectedItem.title">Customer Checkout Friction</h3>
+                        <p class="text-sm text-gray-500" data-bind="selectedItem.id">UP-001</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:editItem">
+                        <i class="fas fa-edit mr-2"></i>Edit
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600" data-event="click:closeItemDetailModal">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="p-6">
+            <!-- Item Details -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Problem Details</h4>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">User Profile</label>
+                            <p class="text-gray-900" data-bind="selectedItem.userProfile">E-commerce shoppers aged 25-45, primarily mobile users shopping during lunch breaks and evening hours. Mix of tech-savvy and casual users.</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Problem Description</label>
+                            <p class="text-gray-900" data-bind="selectedItem.problemDescription">Users abandon their shopping carts during the final checkout step due to complex form requirements and unexpected shipping costs. Cart abandonment rate is 68%, significantly higher than industry average of 45%.</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Success Criteria</label>
+                            <p class="text-gray-900" data-bind="selectedItem.successCriteria">Users would say: "Checkout was quick and transparent - I knew exactly what I was paying and didn't have to fill out a novel worth of forms."</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Current Workaround</label>
+                            <p class="text-gray-900" data-bind="selectedItem.currentWorkaround">Users save items to wishlist and complete purchase later on desktop, or call customer service to place orders over the phone.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Project Information</h4>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm font-medium text-gray-700">Status</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium" data-bind="selectedItem.status">Completed</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm font-medium text-gray-700">Priority</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium" data-bind="selectedItem.priority">High</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm font-medium text-gray-700">Owner</span>
+                            <span class="text-gray-900" data-bind="selectedItem.owner">Sarah Chen</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm font-medium text-gray-700">Created</span>
+                            <span class="text-gray-900" data-bind="selectedItem.createdDate">2024-01-15</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm font-medium text-gray-700">Last Updated</span>
+                            <span class="text-gray-900" data-bind="selectedItem.updatedDate">2024-01-17</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Child Items -->
+                    <div class="mt-6">
+                        <h5 class="text-md font-semibold text-gray-900 mb-3">Child Items (Level 2: Goals)</h5>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-6 h-6 level-gradient-2 rounded text-white text-xs flex items-center justify-center font-medium">2</div>
+                                    <span class="text-sm text-gray-900">Streamline Checkout Process</span>
+                                </div>
+                                <i class="fas fa-external-link-alt text-gray-400"></i>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-6 h-6 level-gradient-2 rounded text-white text-xs flex items-center justify-center font-medium">2</div>
+                                    <span class="text-sm text-gray-900">Improve Cost Transparency</span>
+                                </div>
+                                <i class="fas fa-external-link-alt text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Activity Timeline -->
+            <div class="mt-8 pt-8 border-t border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-900 mb-4">Activity Timeline</h4>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-green-600 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm font-medium text-gray-900">Problem marked as completed</p>
+                                <span class="text-xs text-gray-500">2 days ago</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Sarah Chen completed analysis and moved to goal definition phase</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-edit text-blue-600 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm font-medium text-gray-900">Problem details updated</p>
+                                <span class="text-xs text-gray-500">5 days ago</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Added cart abandonment statistics and user research findings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-plus text-gray-600 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm font-medium text-gray-900">Problem created</p>
+                                <span class="text-xs text-gray-500">1 week ago</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Initial problem identification from user feedback analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: ItemDetailModal -->
+
+<script>
+(function() {
+    // TODO: Implement business logic, API calls, and state management
+    
+    // Mock data for demonstration
+    const mockData = {
+        currentProject: {
+            id: 'proj-001',
+            name: 'E-Commerce Platform Redesign',
+            totalItems: 127,
+            completedPercentage: 68,
+            blockedItems: 3
+        },
+        currentLevel: {
+            id: 1,
+            name: 'User → Problem',
+            itemCount: 4,
+            completedItems: 3,
+            progressPercentage: 75
+        }
+    };
+
+    // Modal management
+    function showModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('fade-in');
+        }
+    }
+
+    function hideModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('fade-in');
+        }
+    }
+
+    // Event handlers
+    document.addEventListener('click', function(e) {
+        // Open item creation modal
+        if (e.target.closest('[data-event="click:openItemCreationModal"]')) {
+            e.preventDefault();
+            showModal('itemCreationModal');
+        }
+        
+        // Close item creation modal
+        if (e.target.closest('[data-event="click:closeItemCreationModal"]')) {
+            e.preventDefault();
+            hideModal('itemCreationModal');
+        }
+        
+        // Open item detail modal
+        if (e.target.closest('[data-event="click:openItemDetail"]')) {
+            e.preventDefault();
+            showModal('itemDetailModal');
+        }
+        
+        // Close item detail modal
+        if (e.target.closest('[data-event="click:closeItemDetailModal"]')) {
+            e.preventDefault();
+            hideModal('itemDetailModal');
+        }
+        
+        // Level selection
+        if (e.target.closest('[data-event="click:selectLevel"]')) {
+            e.preventDefault();
+            const level = e.target.closest('[data-event="click:selectLevel"]').dataset.level;
+            console.log('Selected level:', level);
+            // TODO: Load level data and update UI
+        }
+        
+        // Item editing
+        if (e.target.closest('[data-event="click:editItem"]')) {
+            e.preventDefault();
+            e.stopPropagation();
+            const itemId = e.target.closest('[data-event="click:editItem"]').dataset.itemId;
+            console.log('Edit item:', itemId);
+            // TODO: Open edit modal
+        }
+        
+        // Create child item
+        if (e.target.closest('[data-event="click:createChildItem"]')) {
+            e.preventDefault();
+            e.stopPropagation();
+            const parentId = e.target.closest('[data-event="click:createChildItem"]').dataset.parentId;
+            console.log('Create child for:', parentId);
+            // TODO: Open creation modal with parent context
+        }
+    });
+
+    // Form submission
+    document.addEventListener('submit', function(e) {
+        if (e.target.closest('[data-event="submit:createNewItem"]')) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(e.target);
+            const itemData = {};
+            
+            // Get all fields with data-field attributes
+            const fields = e.target.querySelectorAll('[data-field]');
+            fields.forEach(field => {
+                itemData[field.dataset.field] = field.value;
+            });
+            
+            console.log('Creating new item:', itemData);
+            
+            // TODO: Submit to API
+            // For demo, show success and close modal
+            setTimeout(() => {
+                hideModal('itemCreationModal');
+                // Show success notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 fade-in';
+                notification.innerHTML = '<i class="fas fa-check mr-2"></i>Problem created successfully!';
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }, 500);
+        }
+    });
+
+    // Search functionality
+    document.addEventListener('input', function(e) {
+        if (e.target.dataset.bind === 'searchQuery') {
+            const query = e.target.value.toLowerCase();
+            console.log('Search query:', query);
+            // TODO: Filter items based on search query
+        }
+    });
+
+    // Initialize drag and drop
+    function initializeDragDrop() {
+        // TODO: Implement drag and drop functionality for reordering items
+        console.log('Drag and drop initialized');
+    }
+
+    // Initialize the application
+    function init() {
+        console.log('Cascade PM Suite initialized');
+        initializeDragDrop();
+    }
+
+    // Start the application
+    init();
+})();
+</script>
+
+</body>
+</html>

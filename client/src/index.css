@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  --cascade-1: hsl(199, 89%, 48%);
+  --cascade-2: hsl(199, 89%, 48%);
+  --cascade-3: hsl(199, 89%, 48%);
+  --cascade-4: hsl(199, 89%, 48%);
+  --cascade-5: hsl(199, 89%, 48%);
+  --cascade-6: hsl(199, 89%, 48%);
+  --cascade-7: hsl(199, 89%, 48%);
+  --cascade-7: hsl(199, 89%, 48%);
+  --cascade-8: hsl(217, 91%, 60%);
+  --cascade-9: hsl(243, 75%, 59%);
+  --cascade-10: hsl(262, 83%, 58%);
+  --cascade-11: hsl(270, 85%, 60%);
+  --cascade-12: hsl(328, 86%, 70%);
+  --cascade-13: hsl(351, 89%, 61%);
+  --cascade-14: hsl(158, 64%, 52%);
+  --cascade-15: hsl(220, 13%, 58%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Cascade Level Gradients */
+.cascade-gradient {
+  color: black;
+  /* background: linear-gradient(135deg, hsl(0, 0%, 0%) 0%, hsl(218, 90%, 16%) 100%); */
+}
+aside {
+  border-right: 0px solid rgba(0, 0, 0, 0.613)!important;
+}
+
+.project-selector button {
+
+  cursor: pointer;
+  display: inline-flex;
+    color: black;
+  border: 0.5px solid rgb(24, 24, 59);
+
+}
+
+.project-selector button:hover {
+  text-decoration: underline;
+  
+}
+/* div.top-nav {
+  border-bottom: 2px solid black!important;
+} */
+div.top-nav *:hover{
+  color: black;
+  box-shadow: rgba(211, 211, 211, 0.613) 2px 0px 6px 0px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.613)!important;
+
+}
+.level-gradient-1 {
+  background: linear-gradient(135deg, var(--cascade-1) 0%, hsl(0, 84%, 50%) 100%);
+}
+
+.level-gradient-2 {
+  background: linear-gradient(135deg, var(--cascade-2) 0%, hsl(20, 91%, 45%) 100%);
+}
+
+.level-gradient-3 {
+  background: linear-gradient(135deg, var(--cascade-3) 0%, hsl(45, 93%, 37%) 100%);
+}
+
+.level-gradient-4 {
+  background: linear-gradient(135deg, var(--cascade-4) 0%, hsl(79, 70%, 35%) 100%);
+}
+
+.level-gradient-5 {
+  background: linear-gradient(135deg, var(--cascade-5) 0%, hsl(142, 71%, 35%) 100%);
+}
+
+.level-gradient-6 {
+  background: linear-gradient(135deg, var(--cascade-6) 0%, hsl(173, 80%, 30%) 100%);
+}
+
+.level-gradient-7 {
+  background: linear-gradient(135deg, var(--cascade-7) 0%, hsl(199, 89%, 38%) 100%);
+}
+
+.level-gradient-8 {
+  background: linear-gradient(135deg, var(--cascade-8) 0%, hsl(217, 91%, 50%) 100%);
+}
+
+.level-gradient-9 {
+  background: linear-gradient(135deg, var(--cascade-9) 0%, hsl(243, 75%, 49%) 100%);
+}
+
+.level-gradient-10 {
+  background: linear-gradient(135deg, var(--cascade-10) 0%, hsl(262, 83%, 48%) 100%);
+}
+
+.level-gradient-11 {
+  background: linear-gradient(135deg, var(--cascade-11) 0%, hsl(270, 85%, 50%) 100%);
+}
+
+.level-gradient-12 {
+  background: linear-gradient(135deg, var(--cascade-12) 0%, hsl(328, 86%, 60%) 100%);
+}
+
+.level-gradient-13 {
+  background: linear-gradient(135deg, var(--cascade-13) 0%, hsl(351, 89%, 51%) 100%);
+}
+
+.level-gradient-14 {
+  background: linear-gradient(135deg, var(--cascade-14) 0%, hsl(158, 64%, 42%) 100%);
+}
+
+.level-gradient-15 {
+  background: linear-gradient(135deg, var(--cascade-15) 0%, hsl(220, 13%, 48%) 100%);
+}
+
+/* Drag and Drop Styles */
+.drag-hover {
+  background-color: hsl(217, 91%, 60%, 0.1);
+  border: 2px dashed hsl(217, 91%, 60%);
+}
+
+/* Animations */
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pulse-success {
+  animation: pulseSuccess 0.6s ease-in-out;
+}
+
+@keyframes pulseSuccess {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Line clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

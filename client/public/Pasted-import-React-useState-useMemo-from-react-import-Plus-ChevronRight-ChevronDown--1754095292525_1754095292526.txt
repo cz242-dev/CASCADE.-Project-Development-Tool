@@ -1,0 +1,458 @@
+import React, { useState, useMemo } from "react";
+import {
+  Plus,
+  ChevronRight,
+  ChevronDown,
+  User,
+  Target,
+  Flag,
+  Layers,
+  Box,
+  Cube,
+  Database,
+  LayersList,
+  FileText,
+  Code,
+  CheckCircle,
+  AlertTriangle,
+  Bug,
+  Trash2,
+  Edit3,
+  Save,
+  X,
+} from "lucide-react";
+
+const cascadeLevels = [
+  { id: 1, name: "User → Problem", icon: User, color: "bg-red-600", description: "Identify the user and their core problem" },
+  { id: 2, name: "Project → Goal", icon: Target, color: "bg-orange-600", description: "Set clear project goals aligned with the problem" },
+  { id: 3, name: "ProjectData → Plan", icon: Flag, color: "bg-yellow-600", description: "Outline detailed plans and data needed" },
+  { id: 4, name: "Structure → Program", icon: Layers, color: "bg-lime-600", description: "Define the overall structure and program flow" },
+  { id: 5, name: "Module → Package", icon: Box, color: "bg-green-600", description: "Break down into modules and packages" },
+  { id: 6, name: "Unit → Container", icon: Cube, color: "bg-teal-600", description: "Develop units and containerize components" },
+  { id: 7, name: "Service → Provision", icon: Database, color: "bg-cyan-600", description: "Provide services and backend provisions" },
+  { id: 8, name: "Epic → Collection", icon: LayersList, color: "bg-blue-600", description: "Group features into epics and collections" },
+  { id: 9, name: "Story → Subject", icon: FileText, color: "bg-indigo-600", description: "Define stories and subjects for implementation" },
+  { id: 10, name: "Function → Implementation", icon: Code, color: "bg-violet-600", description: "Specify functions and begin implementation" },
+  { id: 11, name: "Task → Resolvent", icon: CheckCircle, color: "bg-purple-700", description: "Complete tasks and create resolvents" },
+  { id: 12, name: "Object → Update", icon: AlertTriangle, color: "bg-pink-700", description: "Manage objects and their updates" },
+  { id: 13, name: "Changes → Result", icon: AlertTriangle, color: "bg-rose-700", description: "Track changes and observe results" },
+  { id: 14, name: "Issue → Resolution", icon: AlertTriangle, color: "bg-emerald-700", description: "Identify issues and work towards resolutions" },
+  { id: 15, name: "Bug → Fix", icon: Bug, color: "bg-slate-700", description: "Fix bugs and finalize solutions" },
+];
+
+export default function CascadeApp() {
+  const [projects, setProjects] = useState([]);
+  const [activeProjectId, setActiveProjectId] = useState(null);
+  const [editingItem, setEditingItem] = useState(null); // { levelId, itemId }
+  const [editText, setEditText] = useState("");
+
+  // Active project memoized
+  const activeProject = useMemo(() => projects.find((p) => p.id === activeProjectId), [projects, activeProjectId]);
+
+  // Add new project
+  function addProject() {
+    const newProject = {
+      id: Date.now(),
+      name: "New Project",
+      created: new Date().toLocaleDateString(),
+      levels: cascadeLevels.map((level) => ({
+        id: level.id,
+        items: [],
+        expanded: false,
+      })),
+    };
+    setProjects((p) => [...p, newProject]);
+    setActiveProjectId(newProject.id);
+  }
+
+  // Toggle level expansion
+  function toggleLevel(levelId) {
+    if (!activeProject) return;
+    setProjects((p) =>
+      p.map((proj) => {
+        if (proj.id !== activeProject.id) return proj;
+        return {
+          ...proj,
+          levels: proj.levels.map((level) =>
+            level.id === levelId ? { ...level, expanded: !level.expanded } : level
+          ),
+        };
+      })
+    );
+  }
+
+  // Add task to level
+  function addItem(levelId) {
+    if (!activeProject) return;
+    const newItem = { id: Date.now(), text: "New task", completed: false };
+    setProjects((p) =>
+      p.map((proj) => {
+        if (proj.id !== activeProject.id) return proj;
+        return {
+          ...proj,
+          levels: proj.levels.map((level) =>
+            level.id === levelId ? { ...level, items: [...level.items, newItem] } : level
+          ),
+        };
+      })
+    );
+  }
+
+  // Delete task from level
+  function deleteItem(levelId, itemId) {
+    if (!activeProject) return;
+    setProjects((p) =>
+      p.map((proj) => {
+        if (proj.id !== activeProject.id) return proj;
+        return {
+          ...proj,
+          levels: proj.levels.map((level) =>
+            level.id === levelId
+              ? { ...level, items: level.items.filter((i) => i.id !== itemId) }
+              : level
+          ),
+        };
+      })
+    );
+  }
+
+  // Toggle task completed
+  function toggleItemCompleted(levelId, itemId) {
+    if (!activeProject) return;
+    setProjects((p) =>
+      p.map((proj) => {
+        if (proj.id !== activeProject.id) return proj;
+        return {
+          ...proj,
+          levels: proj.levels.map((level) =>
+            level.id === levelId
+              ? {
+                  ...level,
+                  items: level.items.map((item) =>
+                    item.id === itemId ? { ...item, completed: !item.completed } : item
+                  ),
+                }
+              : level
+          ),
+        };
+      })
+    );
+  }
+
+  // Start editing task
+  function startEditing(levelId, itemId, currentText) {
+    setEditingItem({ levelId, itemId });
+    setEditText(currentText);
+  }
+
+  // Save edit
+  function saveEdit() {
+    if (!editingItem) return;
+    const { levelId, itemId } = editingItem;
+    setProjects((p) =>
+      p.map((proj) => {
+        if (proj.id !== activeProjectId) return proj;
+        return {
+          ...proj,
+          levels: proj.levels.map((level) =>
+            level.id === levelId
+              ? {
+                  ...level,
+                  items: level.items.map((item) =>
+                    item.id === itemId ? { ...item, text: editText.trim() || item.text } : item
+                  ),
+                }
+              : level
+          ),
+        };
+      })
+    );
+    setEditingItem(null);
+    setEditText("");
+  }
+
+  // Cancel edit
+  function cancelEdit() {
+    setEditingItem(null);
+    setEditText("");
+  }
+
+  // Rename project name inline
+  function renameProject(e) {
+    if (!activeProject) return;
+    const val = e.target.value;
+    setProjects((p) =>
+      p.map((proj) => (proj.id === activeProject.id ? { ...proj, name: val } : proj))
+    );
+  }
+
+  // Delete project
+  function deleteProject(projectId) {
+    setProjects((p) => p.filter((proj) => proj.id !== projectId));
+    if (activeProjectId === projectId) setActiveProjectId(null);
+  }
+
+  // Progress helpers
+  function countCompleted(levelId) {
+    if (!activeProject) return 0;
+    const level = activeProject.levels.find((l) => l.id === levelId);
+    if (!level || level.items.length === 0) return 0;
+    return level.items.filter((i) => i.completed).length;
+  }
+
+  function isLevelComplete(levelId) {
+    if (!activeProject) return false;
+    const level = activeProject.levels.find((l) => l.id === levelId);
+    if (!level || level.items.length === 0) return false;
+    return level.items.every((i) => i.completed);
+  }
+
+  function getProjectProgress(project) {
+    if (!project) return 0;
+    const total = project.levels.reduce((sum, lvl) => sum + lvl.items.length, 0);
+    if (total === 0) return 0;
+    const completed = project.levels.reduce(
+      (sum, lvl) => sum + lvl.items.filter((i) => i.completed).length,
+      0
+    );
+    return Math.round((completed / total) * 100);
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        <header className="mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Cascade Methodology Tracker</h1>
+          <p className="text-gray-600 text-lg">Track your project across all 15 development levels</p>
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Projects Sidebar */}
+          <aside className="lg:col-span-1 bg-white rounded-xl shadow p-6">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-semibold text-gray-800">Projects</h2>
+              <button
+                onClick={addProject}
+                className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded transition"
+                aria-label="Add Project"
+              >
+                <Plus className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-2 max-h-[600px] overflow-y-auto">
+              {projects.map((proj) => (
+                <div
+                  key={proj.id}
+                  onClick={() => setActiveProjectId(proj.id)}
+                  className={`cursor-pointer p-3 rounded-lg border transition ${
+                    activeProjectId === proj.id ? "bg-blue-50 border-blue-600" : "border-gray-200 hover:border-gray-300"
+                  }`}
+                >
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-medium truncate">{proj.name}</h3>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteProject(proj.id);
+                      }}
+                      className="text-red-600 hover:text-red-800"
+                      aria-label="Delete Project"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <p className="text-sm text-gray-500">{proj.created}</p>
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className="bg-blue-600 h-2 rounded-full transition-all"
+                      style={{ width: `${getProjectProgress(proj)}%` }}
+                    />
+                  </div>
+                  <p className="text-xs text-gray-600 mt-1">{getProjectProgress(proj)}% complete</p>
+                </div>
+              ))}
+            </div>
+          </aside>
+
+          {/* Active Project Content */}
+          <main className="lg:col-span-3 bg-white rounded-xl shadow p-6 overflow-auto max-h-[80vh]">
+            {activeProject ? (
+              <>
+                <div className="flex justify-between items-center mb-6">
+                  <input
+                    type="text"
+                    value={activeProject.name}
+                    onChange={renameProject}
+                    className="text-2xl font-bold text-gray-900 bg-transparent border-b border-gray-300 focus:outline-none focus:border-blue-600 rounded px-1 py-0.5"
+                    aria-label="Project Name"
+                  />
+                  <div className="text-sm text-gray-500">
+                    Progress: {getProjectProgress(activeProject)}%
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {cascadeLevels.map((level) => {
+                    const levelData = activeProject.levels.find((l) => l.id === level.id);
+                    const completedCount = countCompleted(level.id);
+                    const totalCount = levelData?.items.length ?? 0;
+                    const completedAll = isLevelComplete(level.id);
+
+                    return (
+                      <section
+                        key={level.id}
+                        className="border border-gray-300 rounded-lg overflow-hidden"
+                      >
+                        <header
+                          className={`${level.color} p-4 text-white cursor-pointer flex justify-between items-center`}
+                          onClick={() => toggleLevel(level.id)}
+                          aria-expanded={levelData.expanded}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") toggleLevel(level.id);
+                          }}
+                        >
+                          <div className="flex items-center space-x-3">
+                            <div className="bg-white bg-opacity-20 p-2 rounded-lg">
+                              <level.icon className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <h3 className="font-semibold text-lg">
+                                {level.id}. {level.name}
+                              </h3>
+                              <p className="text-sm opacity-90">{level.description}</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-3">
+                            {totalCount > 0 && (
+                              <span className="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">
+                                {completedCount}/{totalCount}
+                              </span>
+                            )}
+                            {completedAll && <CheckCircle className="w-5 h-5" />}
+                            {levelData.expanded ? (
+                              <ChevronDown className="w-5 h-5" />
+                            ) : (
+                              <ChevronRight className="w-5 h-5" />
+                            )}
+                          </div>
+                        </header>
+
+                        {levelData.expanded && (
+                          <div className="p-4 bg-gray-50 space-y-3">
+                            {levelData.items.map((item) => (
+                              <div
+                                key={item.id}
+                                className={`flex items-center space-x-3 p-3 rounded-lg border ${
+                                  item.completed
+                                    ? "border-green-300 bg-green-50"
+                                    : "border-gray-300 bg-white"
+                                }`}
+                              >
+                                <button
+                                  onClick={() => toggleItemCompleted(level.id, item.id)}
+                                  className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
+                                    item.completed
+                                      ? "bg-green-600 border-green-600 text-white"
+                                      : "border-gray-400 hover:border-green-500"
+                                  }`}
+                                  aria-label={
+                                    item.completed ? "Mark as incomplete" : "Mark as complete"
+                                  }
+                                >
+                                  {item.completed && <CheckCircle className="w-3 h-3" />}
+                                </button>
+
+                                {editingItem &&
+                                editingItem.levelId === level.id &&
+                                editingItem.itemId === item.id ? (
+                                  <>
+                                    <input
+                                      value={editText}
+                                      onChange={(e) => setEditText(e.target.value)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === "Enter") saveEdit();
+                                        if (e.key === "Escape") cancelEdit();
+                                      }}
+                                      autoFocus
+                                      className="flex-1 px-3 py-1 border border-gray-300 rounded focus:outline-none focus:border-blue-600"
+                                    />
+                                    <button
+                                      onClick={saveEdit}
+                                      className="text-green-600 hover:text-green-800"
+                                      aria-label="Save edit"
+                                    >
+                                      <Save className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                      onClick={cancelEdit}
+                                      className="text-red-600 hover:text-red-800"
+                                      aria-label="Cancel edit"
+                                    >
+                                      <X className="w-4 h-4" />
+                                    </button>
+                                  </>
+                                ) : (
+                                  <>
+                                    <span
+                                      className={`flex-1 ${
+                                        item.completed ? "line-through text-gray-500" : "text-gray-900"
+                                      }`}
+                                    >
+                                      {item.text}
+                                    </span>
+                                    <button
+                                      onClick={() => startEditing(level.id, item.id, item.text)}
+                                      className="text-gray-400 hover:text-gray-600"
+                                      aria-label="Edit task"
+                                    >
+                                      <Edit3 className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                      onClick={() => deleteItem(level.id, item.id)}
+                                      className="text-red-400 hover:text-red-600"
+                                      aria-label="Delete task"
+                                    >
+                                      <Trash2 className="w-4 h-4" />
+                                    </button>
+                                  </>
+                                )}
+                              </div>
+                            ))}
+
+                            <button
+                              onClick={() => addItem(level.id)}
+                              className="w-full p-3 border-2 border-dashed border-gray-300 rounded-lg text-gray-600 hover:border-gray-500 hover:text-gray-800 flex items-center justify-center space-x-2"
+                              aria-label={`Add task to ${level.name}`}
+                            >
+                              <Plus className="w-5 h-5" />
+                              <span>Add task</span>
+                            </button>
+                          </div>
+                        )}
+                      </section>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-24 text-gray-500">
+                <User size={48} className="mx-auto mb-4" />
+                <h2 className="text-2xl font-semibold mb-2">No project selected</h2>
+                <p className="mb-6">Create a project to start tracking your cascade methodology progress.</p>
+                <button
+                  onClick={addProject}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center space-x-2 mx-auto"
+                >
+                  <Plus />
+                  <span>Create Project</span>
+                </button>
+              </div>
+            )}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}
